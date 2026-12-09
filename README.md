@@ -1,30 +1,40 @@
 # E-Monitoring Temuan Audit Internal Bank Bengkulu
 
-Aplikasi Laravel enterprise untuk mengelola pemeriksaan, temuan, rekomendasi, tindak lanjut Auditee, verifikasi Auditor, dashboard, laporan, notifikasi, dan audit trail.
+Aplikasi Laravel untuk mengelola pemeriksaan, temuan, rekomendasi, tindak lanjut Auditee, verifikasi Auditor, dashboard, laporan, notifikasi, dan audit trail.
 
-## Teknologi
+## Teknologi dan kebutuhan
 
-- Laravel 11
-- PHP 8.2+
+- Laravel 13
+- PHP 8.3 atau lebih baru
 - MySQL 8+
-- Bootstrap 5
-- Chart.js
-- Laravel Excel
-- DomPDF
+- Composer 2
+- Ekstensi PHP: BCMath, Ctype, cURL, Fileinfo, JSON, Mbstring, OpenSSL, PDO MySQL, Tokenizer, XML
+- Bootstrap 5, Chart.js, Laravel Excel, DomPDF
 
-## Instalasi Ringkas
+## Instalasi lokal (Windows/Laragon)
 
-```bash
-composer install
-cp .env.example .env
+1. Aktifkan PHP 8.3 di Laragon. Buka Laragon Terminal dan pastikan `php -v` menunjukkan versi 8.3+.
+2. Buat database MySQL bernama `emon_audit`.
+3. Dari folder repository, jalankan:
+
+```bat
+composer update
+copy .env.example .env
 php artisan key:generate
 php artisan migrate --seed
-php artisan storage:link
 php artisan serve
 ```
 
-Konfigurasi MySQL dan `FILESYSTEM_DISK=private` pada `.env`.
+4. Buka `http://127.0.0.1:8000`.
 
-## Akun Demo
+`composer update` membuat `composer.lock` berdasarkan PHP dan paket yang tersedia. Simpan file tersebut di version control; setelah itu gunakan `composer install` untuk instalasi yang konsisten.
 
-Akun dan kata sandi dibuat oleh seeder. Kata sandi wajib diganti pada login pertama.
+Cache, session, dan queue lokal dikonfigurasi ke file/sync agar instalasi awal tidak bergantung pada tabel infrastruktur cache/queue. Bukti audit disimpan di private disk dan tidak boleh dipublikasikan sebagai file statis.
+
+## Akun demo
+
+Seeder menyediakan akun demo auditor, auditee, dan administrator dengan kata sandi awal `ChangeMe123!`. Ganti kata sandi segera; jangan gunakan akun atau data demo di production.
+
+## Catatan kesiapan
+
+Data seeder adalah data demonstrasi, bukan data audit atau data nasabah Bank Bengkulu. Konfigurasi dependensi dan aplikasi harus diuji di PHP 8.3 sebelum dipakai; jangan deploy ke production sebelum seluruh alur, hak akses, backup, email, dan penyimpanan bukti diverifikasi.
